@@ -117,75 +117,158 @@ p {
 }
 
 .machine {
-  height: 13.5vh;
+  height: 15vh;
   width: 100%;
-  border-radius: 3.6vw;
-  background: linear-gradient(165deg, #283040 0%, #171c26 55%, #0f131b 100%);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 3.2vw 3.2vw 2.4vw 2.4vw;
+  background: linear-gradient(170deg, #f8fafc 0%, #e2e8f0 52%, #cbd5e1 100%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
   box-shadow:
-    0 2.2vh 4vh rgba(0, 0, 0, 0.65),
-    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    0 2.4vh 4.4vh rgba(0, 0, 0, 0.72),
+    0 .6vh 0 #94a3b8,
+    inset 0 2px 0 rgba(255, 255, 255, 0.95);
   position: relative;
   z-index: 2;
+  overflow: hidden;
 }
 
-.rim {
-  height: 38%;
-  border-radius: 3.5vw 3.5vw 1vw 1vw;
-  background: linear-gradient(180deg, #353f52 0%, #232a38 100%);
-  border-bottom: 1px solid rgba(0, 0, 0, 0.55);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+.lid {
+  height: 36%;
+  width: 100%;
+  border-radius: 3.1vw 3.1vw .6vw .6vw;
+  background: linear-gradient(180deg, #ffffff 0%, #eef2f6 78%, #dce3ec 100%);
+  border-bottom: 1px solid rgba(100, 116, 139, 0.28);
+  box-shadow: inset 0 1px 0 #ffffff;
+  position: relative;
+}
+
+.lid-groove {
+  position: absolute;
+  bottom: 24%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 22%;
+  height: .45vh;
+  border-radius: 999px;
+  background: #cbd5e1;
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.22), 0 1px 0 #ffffff;
+}
+
+.panel {
+  position: absolute;
+  top: 41%;
+  left: 6.5%;
+  right: 6.5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2vw;
+}
+
+.brand-wrap {
+  text-align: left;
+  min-width: 0;
 }
 
 .brand {
-  position: absolute;
-  left: 7%;
-  top: 43%;
-  font-weight: 700;
-  font-size: 4vw;
-  color: #f1f5f9;
+  font-weight: 800;
+  font-size: 3.8vw;
+  line-height: 1;
+  color: #0f172a;
   letter-spacing: -.05em;
 }
 
 .brand span {
-  font-weight: 500;
-  color: #38bdf8;
+  font-weight: 600;
+  color: #0284c7;
+}
+
+.model {
+  margin-top: .35vh;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 1.55vw;
+  letter-spacing: .12em;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.oled {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.4vw;
+  padding: .6vh 2.2vw;
+  border-radius: 1.2vw;
+  background: linear-gradient(180deg, #0f172a 0%, #020617 100%);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  box-shadow:
+    inset 0 1px 3px rgba(0, 0, 0, 0.9),
+    0 1px 0 rgba(255, 255, 255, 0.75);
+  flex-shrink: 0;
 }
 
 .light {
-  position: absolute;
-  right: 8%;
-  top: 49%;
-  width: 1.8vw;
-  height: 1.8vw;
+  width: 1.5vw;
+  height: 1.5vw;
   border-radius: 50%;
   background: #34d399;
-  box-shadow: 0 0 1.8vw #34d399;
+  box-shadow: 0 0 1.4vw #34d399;
   transition: background .25s, box-shadow .25s;
+}
+
+.oled-state {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 1.8vw;
+  font-weight: 700;
+  letter-spacing: .12em;
+  color: #e2e8f0;
+}
+
+.oled-busy {
+  display: none;
+  color: #38bdf8;
+}
+
+.stage.printing .oled-ready {
+  display: none;
+}
+
+.stage.printing .oled-busy {
+  display: inline;
+}
+
+.cutter {
+  position: absolute;
+  bottom: 20%;
+  left: 7%;
+  width: 86%;
+  height: .35vh;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #94a3b8 0%, #e2e8f0 50%, #94a3b8 100%);
+  opacity: .75;
 }
 
 .slot {
   position: absolute;
-  bottom: 11%;
-  left: 8%;
-  width: 84%;
-  height: 1.5vh;
+  bottom: 9%;
+  left: 7.5%;
+  width: 85%;
+  height: 1.6vh;
   border-radius: 999px;
-  background: #05070b;
+  background: linear-gradient(180deg, #020617 0%, #0f172a 100%);
   box-shadow:
-    inset 0 .5vh .8vh rgba(0, 0, 0, 0.9),
-    0 1px 0 rgba(255, 255, 255, 0.14);
+    inset 0 .6vh .9vh rgba(0, 0, 0, 0.95),
+    0 1px 0 rgba(255, 255, 255, 0.85);
 }
 
 .stage.printing .slot {
   box-shadow:
-    inset 0 .5vh .8vh rgba(0, 0, 0, 0.9),
-    0 0 1.2vh rgba(56, 189, 248, 0.45);
+    inset 0 .6vh .9vh rgba(0, 0, 0, 0.95),
+    inset 0 -.2vh .8vh rgba(56, 189, 248, 0.55),
+    0 0 1.4vh rgba(56, 189, 248, 0.4);
 }
 
 .paper-mask {
   position: absolute;
-  top: 12vh;
+  top: 13vh;
   bottom: .5vh;
   left: 11%;
   width: 78%;
@@ -439,7 +522,26 @@ footer {
   }
 
   .brand {
-    font-size: 2.3vh !important;
+    font-size: 2.2vh !important;
+  }
+
+  .model {
+    font-size: .9vh !important;
+  }
+
+  .oled {
+    border-radius: .7vh;
+    padding: .5vh 1.2vh;
+    gap: .8vh;
+  }
+
+  .light {
+    width: .9vh;
+    height: .9vh;
+  }
+
+  .oled-state {
+    font-size: 1vh !important;
   }
 
   .slip-head,
