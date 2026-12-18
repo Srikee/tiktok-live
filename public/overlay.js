@@ -29,7 +29,7 @@ function createSlip(item, orderNum) {
 
   const top = document.createElement('div');
   top.className = 'receipt-top';
-  top.textContent = 'A LITTLE THANK YOU';
+  top.textContent = 'LIVE MOMENT SLIP';
 
   const avatarWrap = document.createElement('div');
   avatarWrap.className = 'avatar';
@@ -82,7 +82,7 @@ function createSlip(item, orderNum) {
 
   const thanks = document.createElement('div');
   thanks.className = 'thanks';
-  thanks.textContent = 'THANK YOU FOR YOUR SUPPORT';
+  thanks.textContent = 'VERIFIED LIVE RECORD';
 
   const barcode = document.createElement('div');
   barcode.className = 'barcode';
