@@ -11,14 +11,14 @@ npm ci
 npm start
 ```
 
-4. เปิด http://localhost:3000 ใน Chrome หรือ Edge
-5. กด “ส่งของขวัญจำลอง” และดูเครื่องพิมพ์ที่หน้าตัวอย่าง หรือเปิด http://localhost:3000/overlay.html
+4. เปิด http://localhost:3001 ใน Chrome หรือ Edge
+5. กด “ส่งของขวัญจำลอง” และดูเครื่องพิมพ์ที่หน้าตัวอย่าง หรือเปิด http://localhost:3001/overlay.html
 6. ใส่ Username TikTok ของไลฟ์ (ไม่ต้องใส่รหัสผ่าน) แล้วกดเชื่อมต่อเมื่อกำลัง LIVE จริง
 7. ตั้งชื่อหรือ ID ของขวัญที่ต้องการรับ (เช่น Rose หรือ ID ที่ตรวจสอบจากไลฟ์จริง; ว่าง = รับทุกชนิด) และกดบันทึก
 
 ## TikTok LIVE Studio
 - เปิด LIVE Studio ใน Windows ด้วยบัญชีที่มีสิทธิ์ไลฟ์
-- เพิ่ม Source ประเภท Link (ถ้าบัญชีรองรับ) แล้วใส่ http://localhost:3000/overlay.html ตั้งขนาด 1080 × 1920
+- เพิ่ม Source ประเภท Link (ถ้าบัญชีรองรับ) แล้วใส่ http://localhost:3001/overlay.html ตั้งขนาด 1080 × 1920
 - ถ้า Link ไม่รองรับ localhost ให้เปิด URL ใน Chrome แล้วจับภาพหน้าต่างด้วย Window Capture
 - OBS Studio: เพิ่ม Browser Source และใส่ URL เดียวกัน; ต้องมีสิทธิ์สตรีมไป TikTok จึงจะส่งภาพขึ้น LIVE ได้
 - เปิด Terminal ของ Node.js ค้างไว้ตลอดเวลาไลฟ์; ไม่ต้องใช้โดเมนหรือเช่าเซิร์ฟเวอร์
@@ -42,9 +42,9 @@ $env:EULER_API_KEY = "your-key"
 npm start
 ```
 
-ถ้า port 3000 ถูกใช้งานแล้ว:
+ถ้า port 3001 ถูกใช้งานแล้ว:
 ```powershell
-$env:PORT = "3001"
+$env:PORT = "3002"
 npm start
 ```
 
