@@ -36,10 +36,21 @@ async function disconnect() {
 }
 app.get('/api/state', (_, res) => res.json(snapshot()));
 app.post('/api/settings', (req, res) => { filter = String(req.body.filter ?? '').slice(0, 200); duration = Math.max(4000, Math.min(12000, Number(req.body.duration) || 6500)); update(); res.json(snapshot()); });
+function sanitizeAvatarUrl(raw) {
+    const value = String(raw || '').trim().slice(0, 500);
+    if (!value) return '/demo-avatar.svg';
+    try {
+        const parsed = new URL(value);
+        return parsed.protocol === 'https:' || parsed.protocol === 'http:' ? parsed.href : '/demo-avatar.svg';
+    } catch {
+        return '/demo-avatar.svg';
+    }
+}
 app.post('/api/test', (req, res) => {
     const name = String(req.body.name || 'Demo Viewer').slice(0, 60);
     const count = Math.max(1, Math.min(99, Math.floor(Number(req.body.count) || 1)));
-    const ok = enqueue({ id: randomUUID(), name, username: 'demo_viewer', gift: 'Rose', count, avatar: '/demo-avatar.svg', source: 'test' });
+    const avatar = sanitizeAvatarUrl(req.body.avatar);
+    const ok = enqueue({ id: randomUUID(), name, username: 'demo_viewer', gift: 'Rose', count, avatar, source: 'test' });
     res.status(ok ? 200 : 429).json({ ok });
 });
 app.post('/api/clear', (_, res) => { queue = []; current = null; if (timer) clearTimeout(timer); timer = null; io.emit('clear'); update(); res.json({ ok: true }); });

@@ -1,1 +1,42 @@
-<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Live Gift Printer · Overlay</title><link rel="stylesheet" href="/overlay.css"></head><body><div class="scene"><div class="top"><span class="live"><i></i> LIVE GIFT</span><h1>Thank you.</h1><p>ทุกของขวัญมีความหมาย</p></div><div class="stage"><div class="glow"></div><div class="device"><div class="machine"><div class="rim"></div><div class="brand">gift<span>print.</span></div><div class="light"></div><div id="slot" class="slot"></div></div><div class="paper-mask"><article class="paper" id="paper"><div class="receipt-top">A LITTLE THANK YOU</div><div class="avatar"><img id="avatar" alt="รูปโปรไฟล์" src="/demo-avatar.svg"></div><div id="name" class="name">Demo Viewer</div><div id="handle" class="handle">@demo_viewer</div><div class="line"></div><div class="gift"><span>✿</span><div id="gift">Rose × 1</div></div><div class="line"></div><div class="thanks">THANK YOU FOR YOUR SUPPORT</div><div class="barcode"></div><div id="test" class="test"></div></article></div></div><div id="idle" class="idle">รอรับของขวัญ</div></div><footer><div class="rule"></div><div>Every gift, a little thank you.</div></footer></div><script src="/socket.io/socket.io.js"></script><script src="/overlay.js"></script></body></html>
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Live Gift Printer · Overlay</title>
+  <link rel="stylesheet" href="/overlay.css">
+</head>
+<body>
+  <div class="scene">
+    <div class="top">
+      <span class="live"><i></i> LIVE GIFT</span>
+      <h1>Thank you.</h1>
+      <p>ทุกของขวัญมีความหมาย</p>
+    </div>
+
+    <div class="stage">
+      <div class="glow"></div>
+      <div class="device">
+        <div class="machine">
+          <div class="rim"></div>
+          <div class="brand">gift<span>print.</span></div>
+          <div class="light"></div>
+          <div id="slot" class="slot"></div>
+        </div>
+        <div class="paper-mask">
+          <div id="roll" class="roll"></div>
+        </div>
+      </div>
+      <div id="idle" class="idle">รอรับของขวัญ</div>
+    </div>
+
+    <footer>
+      <div class="rule"></div>
+      <div>Every gift, a little thank you.</div>
+    </footer>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/overlay.js"></script>
+</body>
+</html>
