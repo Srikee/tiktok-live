@@ -2,7 +2,7 @@
 โปรเจกต์ Node.js + Express + Socket.IO สำหรับจำลองเครื่องพิมพ์ของขวัญ TikTok LIVE แบบแนวตั้ง ไม่ต้องใช้เครื่องพิมพ์จริง
 
 ## เริ่มต้นบน Windows
-1. แตก ZIP แล้วเปิดโฟลเดอร์ live-gift-printer ใน VS Code
+1. แตก ZIP แล้วเปิดโฟลเดอร์ titok-live ใน VS Code
 2. ติดตั้ง Node.js 20 ขึ้นไป (แนะนำ 22 หรือ 24) จาก https://nodejs.org/
 3. เปิด Terminal ในโฟลเดอร์โปรเจกต์ แล้วรัน
 
