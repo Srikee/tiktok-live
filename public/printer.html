@@ -1,0 +1,89 @@
+﻿<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Live Gift Printer · Overlay</title>
+  <link rel="stylesheet" href="/printer.css">
+</head>
+<body>
+  <main class="scene">
+    <svg class="sky" viewBox="0 0 360 640" aria-hidden="true">
+      <defs>
+        <path id="star" d="M0-13 Q1-1 9 0 Q1 1 0 13 Q-1 1-9 0 Q-1-1 0-13"/>
+      </defs>
+      <g fill="#fff0b6">
+        <path d="M50 39a18 18 0 1 0 22 23A22 22 0 0 1 50 39" transform="rotate(-15 55 50)"/>
+        <use href="#star" transform="translate(69 38) scale(.48)"/>
+        <use href="#star" x="301" y="55"/>
+        <use href="#star" x="28" y="155"/>
+        <use href="#star" transform="translate(318 138) scale(.65)"/>
+        <use href="#star" x="47" y="354"/>
+        <use href="#star" x="305" y="428"/>
+        <use href="#star" transform="translate(71 491) scale(.6)"/>
+        <use href="#star" transform="translate(327 405) scale(.48)"/>
+      </g>
+      <g fill="#fff9fc">
+        <circle cx="101" cy="27" r="2"/><circle cx="20" cy="89" r="1.5"/>
+        <circle cx="266" cy="35" r="1.3"/><circle cx="335" cy="75" r="2"/>
+        <circle cx="338" cy="183" r="1.8"/><circle cx="15" cy="298" r="2"/>
+        <circle cx="342" cy="342" r="2"/><circle cx="63" cy="392" r="1.6"/>
+        <circle cx="35" cy="463" r="2"/><circle cx="283" cy="480" r="2"/>
+        <use href="#star" transform="translate(308 166) scale(.34)"/>
+        <use href="#star" transform="translate(63 144) scale(.38)"/>
+        <use href="#star" transform="translate(27 376) scale(.44)"/>
+      </g>
+    </svg>
+    <div class="meteor" aria-hidden="true"></div>
+    <header>
+      <div class="live">LIVE GIFT</div>
+      <h1>Thank you!</h1>
+      <p>ทุกของขวัญมีความหมาย</p>
+    </header>
+    <section class="stage">
+      <div class="celebration" aria-hidden="true">
+        <span>♥</span><span>✦</span><span>♥</span>
+        <span>♥</span><span>✦</span><span>♥</span>
+      </div>
+      <div class="machine" aria-hidden="true">
+        <div class="lid">
+          <svg viewBox="0 0 100 40">
+            <g fill="#ff8198"><ellipse cx="18" cy="28" rx="10" ry="5"/><ellipse cx="82" cy="28" rx="10" ry="5"/></g>
+            <g class="eyes" fill="#512f50"><rect x="22" y="10" width="8" height="13" rx="4"/><rect x="70" y="10" width="8" height="13" rx="4"/></g>
+            <path d="M43 22c2 8 12 8 14 0" stroke="#512f50" fill="none" stroke-linecap="round" stroke-width="4"/>
+          </svg>
+        </div>
+        <div class="brand">giftprint.</div><div class="light"></div>
+        <div class="slot"></div>
+      </div>
+      <div class="paper-mask">
+        <div class="idle sheet">
+          <svg viewBox="0 0 100 90" aria-hidden="true">
+            <g stroke="#a4456c" stroke-width="3" stroke-linejoin="round">
+              <path fill="#ff96af" d="M50 32C8 33 17-9 38 10Q46 16 50 32C92 33 83-9 62 10Q54 16 50 32Z"/>
+              <rect x="16" y="38" width="68" height="46" rx="6" fill="#ffb5c7"/>
+              <rect x="10" y="29" width="80" height="17" rx="5" fill="#ffd6dc"/>
+              <path fill="#ffde82" d="M43 29h14v55H43z"/>
+            </g>
+          </svg>
+          <div>รอรับของขวัญ</div>
+          <div class="dots"><i></i><i></i><i></i></div>
+        </div>
+        <article class="paper sheet" id="paper">
+          <div class="caption">A LITTLE THANK YOU</div>
+          <img id="avatar" alt="รูปโปรไฟล์" src="/demo-avatar.svg">
+          <div id="name"></div>
+          <div id="handle"></div>
+          <div id="gift"></div>
+          <div class="barcode"></div>
+          <div id="test"></div>
+        </article>
+      </div>
+    </section>
+    <footer>Every gift, a little thank you.</footer>
+  </main>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/printer.js"></script>
+</body>
+</html>
+

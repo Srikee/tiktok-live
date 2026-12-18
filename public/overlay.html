@@ -1,53 +1,69 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="th">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Live Gift Printer · Overlay</title>
+  <title>Live Gift · Color Laser</title>
   <link rel="stylesheet" href="/overlay.css">
 </head>
 <body>
-  <div class="scene">
-    <div class="top">
-      <span class="live"><i></i> LIVE FEED</span>
-      <h1>Live Print.</h1>
-      <p>บันทึกสลิปอัตโนมัติแบบเรียลไทม์</p>
-    </div>
-
-    <div class="stage">
-      <div class="glow"></div>
-      <div class="device">
-        <div class="machine">
-          <div class="lid">
-            <div class="lid-groove"></div>
-          </div>
-          <div class="panel">
-            <div class="brand-wrap">
-              <div class="brand">live<span>print.</span></div>
-              <div class="model">SERIES 02 · COLOR THERMAL</div>
-            </div>
-            <div class="oled">
-              <span class="light"></span>
-              <span class="oled-state oled-ready">READY</span>
-              <span class="oled-state oled-busy">PRINTING</span>
-            </div>
-          </div>
-          <div class="cutter"></div>
-          <div id="slot" class="slot"></div>
+  <main>
+    <header>
+      <div class="tag"><i></i> LIVE GIFT</div>
+      <h1>Color<span>Print</span></h1>
+    </header>
+    <section aria-label="เครื่องพิมพ์เลเซอร์สีจำลอง">
+      <div class="machine">
+        <div class="rail left"></div><div class="rail right"></div>
+        <div class="panel">
+          <div class="model">COLOR <b>LASER</b><div class="inks"><i></i><i></i><i></i><i></i></div></div>
+          <div class="lcd"><span id="status" role="status"></span><output></output><div class="meter"></div></div>
+          <div class="power">⏻</div>
         </div>
-        <div class="paper-mask">
-          <div id="roll" class="roll"></div>
-        </div>
+        
       </div>
-      <div id="idle" class="idle">พร้อมพิมพ์สลิป...</div>
-    </div>
+      <div class="feed">
+        <div class="idle">
+          <div class="bars"></div>
+          <div class="present" aria-hidden="true">
+            <svg viewBox="0 0 150 134">
+              <defs>
+                <linearGradient id="box" x2="1" y2="1"><stop stop-color="#ff6aac"/><stop offset="1" stop-color="#e32668"/></linearGradient>
+              </defs>
+              <path d="M75 41C8 45 34-34 75 41C116-34 142 45 75 41" fill="none" stroke="#ffaf1c" stroke-width="12"/>
+              <rect x="20" y="54" width="110" height="75" rx="9" fill="url(#box)"/>
+              <rect x="20" y="56" width="110" height="17" fill="#be1f61"/>
+              <rect x="10" y="39" width="130" height="27" rx="6" fill="#ff7099"/>
+              <path d="M63 39h24v90H63z" fill="#ffca37"/>
+            </svg>
+          </div>
+          <strong>รอรับของขวัญ</strong>
+          <div class="dots">● ● ●</div>
+        </div>
+        <article class="sheet">
+          <div class="bars"></div>
+          <div class="photo"><canvas id="portrait" width="624" height="624" role="img" aria-label="รูปโปรไฟล์ผู้ส่งของขวัญ"></canvas></div>
+          <div class="caption">THANK YOU <span id="demo"></span></div>
+          <div id="name"></div>
+          <div id="handle"></div>
+          <div id="gift"></div>
 
-    <footer>
-      <div class="rule"></div>
-      <div>Live Receipt Archive.</div>
+        </article>
+      </div>
+      <div class="gantry" aria-hidden="true">
+        <div class="crossbar"></div>
+        <div class="head"><div class="tip"></div><div class="cartridge"><b></b></div></div>
+      </div>
+    </section>
+    <footer aria-labelledby="history-title">
+      <h2 id="history-title">พิมพ์ล่าสุด</h2>
+      <div class="tray">
+        <div class="landing" aria-hidden="true"></div>
+        <ol id="recent"></ol>
+        <p>ใบก่อนหน้าจะอยู่ที่นี่เมื่อมีของขวัญใหม่</p>
+      </div>
     </footer>
-  </div>
-
+  </main>
   <script src="/socket.io/socket.io.js"></script>
   <script src="/overlay.js"></script>
 </body>

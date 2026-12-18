@@ -1,31 +1,37 @@
-# Dependencies
+# Node.js dependencies and npm cache
 node_modules/
+.npm/
 
-# Environment variables & secrets (e.g. EULER_API_KEY)
+# Local configuration and secrets
 .env
 .env.*
 !.env.example
+!.env.*.example
 
-# Logs & npm cache
+# Logs, cache and temporary files
 logs/
 *.log
-npm-debug.log*
-.npm
+.cache/
+tmp/
+temp/
+*.tmp
 
-# Test & coverage outputs
+# Build output and test coverage
+dist/
+build/
 coverage/
 .nyc_output/
 
-# OS files (Windows / macOS)
-Thumbs.db
-ehthumbs.db
-Desktop.ini
-$RECYCLE.BIN/
-.DS_Store
+# Local runtime data
+uploads/
+avatar-cache/
+history/
+*.sqlite
+*.db
 
-# Editors / IDEs
+# Local editor and OS files
 .vscode/
 .idea/
-*.swp
-*.swo
-*~
+.DS_Store
+Thumbs.db
+Desktop.ini

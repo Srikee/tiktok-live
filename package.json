@@ -1,5 +1,5 @@
 {
-  "name": "titok-live",
+  "name": "live-gift-printer",
   "version": "1.0.0",
   "description": "Virtual receipt printer overlay for TikTok LIVE",
   "main": "server.js",
