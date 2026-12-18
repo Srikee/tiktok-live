@@ -1,0 +1,25 @@
+{
+  "name": "live-gift-printer",
+  "version": "1.0.0",
+  "description": "Virtual receipt printer overlay for TikTok LIVE",
+  "main": "server.js",
+  "directories": {
+    "test": "test"
+  },
+  "scripts": {
+    "test": "node --test",
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "express": "5.3.0",
+    "socket.io": "4.8.4",
+    "tiktok-live-connector": "2.6.0"
+  }
+}

@@ -1,0 +1,6 @@
+const $=id=>document.getElementById(id), paper=$('paper'),stage=document.querySelector('.stage');
+const socket=io();let animation=null,activeId=null,hideTimer=null;
+function clear(){clearTimeout(hideTimer);if(animation)animation.cancel();animation=null;activeId=null;stage.classList.remove('active');}
+function show(item){if(!item||item.id===activeId)return;clear();const offset=Math.max(0,Date.now()-item.startedAt);if(offset>=item.duration)return;activeId=item.id;stage.classList.add('active');$('name').textContent=item.name;$('handle').textContent=item.username?'@'+item.username:'';$('gift').textContent=item.gift+' × '+item.count;$('test').textContent=item.source==='test'?'DEMO · ทดสอบ':'';$('avatar').onerror=()=>{$('avatar').onerror=null;$('avatar').src='/demo-avatar.svg';};$('avatar').src=item.avatar||'/demo-avatar.svg';
+animation=paper.animate([{transform:'translateY(-105%)',opacity:1,offset:0},{transform:'translateY(0)',opacity:1,offset:.35},{transform:'translateY(0)',opacity:1,offset:.84},{transform:'translateY(12%)',opacity:0,offset:1}],{duration:item.duration,easing:'linear',fill:'both'});animation.currentTime=offset;hideTimer=setTimeout(clear,item.duration-offset);}
+socket.on('print',show);socket.on('state',s=>{if(s.current)show(s.current);else clear();});socket.on('clear',clear);
